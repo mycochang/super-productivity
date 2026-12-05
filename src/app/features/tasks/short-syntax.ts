@@ -540,13 +540,13 @@ const parseTagChanges = (
 
           const trimmedTitle = initialTitle.trim();
           const tagStartIndex = trimmedTitle.lastIndexOf(`${CH_TAG}${newTagTitle}`);
-          const isNumericOnly = /^[0-9]+$/.test(newTagTitle);
+          const isNumericOnly = /^[0-9]+[^a-zA-Z0-9_-]*$/.test(newTagTitle);
 
           return (
             newTagTitle.length >= 1 &&
             tagStartIndex !== -1 &&
-            // NOTE: block numeric tags at the start, and any numeric tag on issue tasks
-            (!isNumericOnly || (tagStartIndex > 0 && !task.issueId))
+            // NOTE: block purely numeric tags with optional trailing punctuation (e.g. "Merge PR #99" or "#502,") while keeping alphanumeric tags like "#1h"
+            !isNumericOnly
           );
         });
 
