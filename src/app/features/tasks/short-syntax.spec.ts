@@ -505,6 +505,16 @@ describe('shortSyntax', () => {
       expect(r).toEqual(undefined);
     });
 
+    it('should not parse numeric PR or issue references mid-title (e.g. "Merge PR #99 into PR #73" or "#502,") as tags on regular tasks', async () => {
+      const t = {
+        ...TASK,
+        title: 'Merge PR #99 into PR #73 and check #502,',
+      };
+      const r = await shortSyntax(t, CONFIG, ALL_TAGS);
+
+      expect(r).toEqual(undefined);
+    });
+
     it('should still parse non-numeric existing #tags in issue task titles', async () => {
       const t = {
         ...TASK,
